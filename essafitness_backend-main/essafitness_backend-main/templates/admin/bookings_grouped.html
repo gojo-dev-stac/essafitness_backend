@@ -1,0 +1,57 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block breadcrumbs %}
+  <div class="breadcrumbs">
+    <a href="{% url 'admin:index' %}">Home</a>
+    &rsaquo; <a href="{% url 'admin:api_booking_changelist' %}">Bookings</a>
+    &rsaquo; Grouped by service
+  </div>
+{% endblock %}
+
+{% block content %}
+  <h1>Bookings grouped by service</h1>
+
+  {% for service in services %}
+    <section class="essa-service-group">
+      <h2>
+        {{ service.name }}
+        <span class="essa-count">{{ service.bookings.all|length }} booking{{ service.bookings.all|length|pluralize }}</span>
+      </h2>
+
+      {% if service.bookings.all %}
+        <table class="essa-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Contact</th>
+              <th>User</th>
+              <th>Status</th>
+              <th>Created</th>
+              <th>Answers</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for booking in service.bookings.all %}
+              <tr>
+                <td><a href="{% url 'admin:api_booking_change' booking.pk %}">#{{ booking.pk }}</a></td>
+                <td>
+                  {% if booking.answers.email %}{{ booking.answers.email }}
+                  {% elif booking.user %}{{ booking.user.email }}
+                  {% else %}—{% endif %}
+                  {% if booking.answers.name %}<br><small>{{ booking.answers.name }}</small>{% endif %}
+                </td>
+                <td>{% if booking.user %}{{ booking.user.email }}{% else %}anonymous{% endif %}</td>
+                <td><span class="essa-status essa-status-{{ booking.status }}">{{ booking.get_status_display }}</span></td>
+                <td>{{ booking.created_at|date:"M j, Y H:i" }}</td>
+                <td><code>{{ booking.answers|stringformat:"s"|truncatechars:80 }}</code></td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <p class="essa-empty">No bookings for this service yet.</p>
+      {% endif %}
+    </section>
+  {% endfor %}
+{% endblock %}

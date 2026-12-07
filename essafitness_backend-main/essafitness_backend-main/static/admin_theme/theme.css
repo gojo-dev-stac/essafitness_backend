@@ -1,0 +1,644 @@
+/* Essa Fitness admin theme — glossy black, chrome and volt green. */
+
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Inter:wght@400;500;600;700&display=swap");
+
+:root,
+html[data-theme="light"],
+html[data-theme="dark"] {
+  --primary: #a6f000;
+  --secondary: #a6f000;
+  --accent: #ccff4d;
+  --primary-fg: #0a0f04;
+  --body-fg: #eef2f4;
+  --body-bg: #060809;
+  --body-quiet-color: #97a4ac;
+  --body-medium-color: #c9d2d7;
+  --body-loud-color: #ffffff;
+  --header-color: #eef2f4;
+  --header-branding-color: #ccff4d;
+  --header-bg: #060809;
+  --header-link-color: #eef2f4;
+  --breadcrumbs-fg: #97a4ac;
+  --breadcrumbs-link-fg: #ccff4d;
+  --breadcrumbs-bg: #0f1418;
+  --link-fg: #ccff4d;
+  --link-hover-color: #ffffff;
+  --link-selected-fg: #ffffff;
+  --hairline-color: #232d34;
+  --border-color: #232d34;
+  --error-fg: #ff5d55;
+  --message-success-bg: #14290a;
+  --message-warning-bg: #33290b;
+  --message-error-bg: #3a1210;
+  --darkened-bg: #0f1418;
+  --selected-bg: #1a2228;
+  --selected-row: #1a2228;
+  --button-fg: #0a0f04;
+  --button-bg: #a6f000;
+  --button-hover-bg: #b9ff1a;
+  --default-button-bg: #a6f000;
+  --default-button-hover-bg: #b9ff1a;
+  --close-button-bg: #232d34;
+  --close-button-hover-bg: #35434c;
+  --delete-button-bg: #b3261e;
+  --delete-button-hover-bg: #8c1d18;
+  --object-tools-fg: #0a0f04;
+  --object-tools-bg: #a6f000;
+  --object-tools-hover-bg: #b9ff1a;
+}
+
+html,
+body {
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+
+body {
+  background:
+    radial-gradient(circle at 6% -10%, rgba(166, 240, 0, 0.14) 0%, transparent 38%),
+    radial-gradient(circle at 94% -6%, rgba(185, 195, 202, 0.08) 0%, transparent 36%),
+    linear-gradient(115deg, transparent 47%, rgba(166, 240, 0, 0.03) 47.2%, transparent 48%),
+    #060809;
+  background-attachment: fixed;
+}
+
+h1,
+h2,
+h3,
+caption,
+#site-name,
+.essa-brand-name {
+  font-family: "Barlow Condensed", "Segoe UI", system-ui, sans-serif;
+}
+
+/* ---------- Header ---------- */
+#header {
+  position: relative;
+  border-bottom: 1px solid #232d34;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+  background: rgba(6, 8, 9, 0.9);
+  padding: 0.55rem 2.5rem;
+}
+
+#header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(166, 240, 0, 0.6),
+    rgba(244, 247, 248, 0.4),
+    transparent
+  );
+  opacity: 0.55;
+}
+
+#branding {
+  display: flex;
+  align-items: center;
+}
+
+#site-name {
+  margin: 0;
+  padding: 0;
+}
+
+#site-name a.essa-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: #eef2f4;
+}
+
+.essa-brand-logo {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 12px rgba(166, 240, 0, 0.25));
+}
+
+.essa-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.essa-brand-name {
+  font-size: 1.45rem;
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  background: linear-gradient(180deg, #f4f7f8 0%, #b9c3ca 55%, #7d8a93 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.essa-brand-name b {
+  color: #a6f000;
+  -webkit-text-fill-color: #a6f000;
+}
+
+.essa-brand-tag {
+  margin-top: 0.3rem;
+  color: #97a4ac;
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.essa-admin-nav {
+  display: flex;
+  gap: 0.5rem;
+  margin-left: auto;
+  flex-wrap: wrap;
+}
+
+.essa-admin-nav a {
+  border: 1px solid #2b363d;
+  border-radius: 999px;
+  padding: 0.4rem 0.9rem;
+  font-family: "Barlow Condensed", "Segoe UI", system-ui, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #eef2f4 !important;
+  background: rgba(166, 240, 0, 0.07);
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.essa-admin-nav a:hover {
+  background: rgba(166, 240, 0, 0.16);
+  border-color: #a6f000;
+  color: #ccff4d !important;
+}
+
+/* ---------- Breadcrumbs ---------- */
+div.breadcrumbs {
+  background: #0f1418;
+  border-bottom: 1px solid #232d34;
+  color: #97a4ac;
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+}
+
+div.breadcrumbs a {
+  color: #ccff4d;
+}
+
+/* ---------- Content ---------- */
+#content {
+  padding-top: 1.5rem;
+}
+
+#content h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.module {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #232d34;
+  background: #0f1418;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
+}
+
+.module h2,
+.module caption,
+.inline-group h2 {
+  background: linear-gradient(180deg, #1a2228, #141b20);
+  border-radius: 0;
+  color: #eef2f4;
+  font-family: "Barlow Condensed", "Segoe UI", system-ui, sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.65rem 0.9rem;
+}
+
+.module table th {
+  background: #141b20;
+}
+
+#content-related {
+  border-radius: 12px;
+  background: #0f1418;
+  border: 1px solid #232d34;
+}
+
+#content-related .module h2 {
+  color: #ccff4d;
+}
+
+/* ---------- Buttons ---------- */
+.button,
+input[type="submit"],
+input[type="button"],
+.submit-row input,
+a.button {
+  border-radius: 7px;
+  font-family: "Barlow Condensed", "Segoe UI", system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: linear-gradient(180deg, #ccff4d 0%, #a6f000 50%, #7ec200 100%);
+  color: #0a0f04;
+  border: 1px solid rgba(204, 255, 77, 0.5);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  padding: 0.5rem 1rem;
+}
+
+.button:hover,
+input[type="submit"]:hover,
+input[type="button"]:hover,
+.submit-row input:hover,
+a.button:hover {
+  background: linear-gradient(180deg, #dbff80 0%, #b9ff1a 50%, #8bd400 100%);
+  color: #0a0f04;
+}
+
+.button.default,
+input[type="submit"].default,
+.submit-row input.default {
+  background: linear-gradient(180deg, #ccff4d 0%, #a6f000 50%, #7ec200 100%);
+  box-shadow: 0 8px 22px rgba(166, 240, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.button.default:hover,
+input[type="submit"].default:hover {
+  background: linear-gradient(180deg, #dbff80 0%, #b9ff1a 50%, #8bd400 100%);
+}
+
+a.addlink {
+  color: #ccff4d;
+}
+
+/* ---------- Inputs ---------- */
+input,
+textarea,
+select {
+  background: #0a0e11;
+  border: 1px solid #232d34;
+  border-radius: 8px;
+  color: #eef2f4;
+  padding: 0.45rem 0.6rem;
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+
+textarea {
+  line-height: 1.65;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: 2px solid #a6f000 !important;
+  outline-offset: 1px;
+  border-color: #a6f000;
+}
+
+select option {
+  background: #0a0e11;
+  color: #eef2f4;
+}
+
+.help,
+p.help,
+form p.help,
+div.help,
+form div.help,
+div.help li {
+  color: #97a4ac !important;
+  font-size: 0.78rem !important;
+}
+
+.readonly {
+  color: #c9d2d7;
+}
+
+/* ---------- Tables & lists ---------- */
+#changelist table thead th {
+  background: #141b20;
+}
+
+#changelist table thead th a {
+  color: #c9d2d7;
+}
+
+#changelist .row1 {
+  background: #0f1418;
+}
+
+#changelist .row2 {
+  background: #121920;
+}
+
+#changelist table tbody tr:hover {
+  background: #1a2228;
+}
+
+#changelist-filter {
+  background: #0f1418;
+  border-left: 1px solid #232d34;
+}
+
+#changelist-filter h2 {
+  background: #141b20;
+  color: #ccff4d;
+  font-family: "Barlow Condensed", "Segoe UI", system-ui, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+#changelist-filter li.selected a {
+  color: #ccff4d;
+}
+
+.paginator {
+  background: #0f1418;
+  border-top: 1px solid #232d34;
+}
+
+.paginator a,
+.paginator .this-page {
+  border-radius: 6px;
+}
+
+/* ---------- Messages ---------- */
+.messagelist li {
+  border-radius: 8px;
+  border: 1px solid #232d34;
+}
+
+.messagelist li.success {
+  border-color: rgba(166, 240, 0, 0.35);
+}
+
+/* ---------- Login ---------- */
+.login #container {
+  background: #0f1418;
+  border: 1px solid #232d34;
+  border-radius: 16px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+}
+
+.login #header {
+  padding: 1rem 1.5rem;
+}
+
+.login .form-row {
+  padding: 0.5rem 0;
+}
+
+.login .submit-row {
+  padding-top: 1rem;
+}
+
+.login .submit-row input {
+  width: 100%;
+}
+
+/* ---------- Blog editor ---------- */
+.change-form #content-main h1 {
+  margin-bottom: 1.25rem;
+}
+
+.change-form fieldset.module {
+  padding: 0.5rem 1.25rem 1.1rem;
+}
+
+.essa-form fieldset.module {
+  padding: 1rem 1.25rem;
+}
+
+.essa-form .form-row,
+.change-form .form-row {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid #182027;
+}
+
+.essa-form .form-row:last-child,
+.change-form .form-row:last-child {
+  border-bottom: 0;
+}
+
+.change-form .aligned label {
+  color: #c9d2d7;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.change-form .field-content textarea,
+.change-form textarea.vLargeTextField {
+  min-height: 420px;
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.8;
+  padding: 0.9rem 1rem;
+  background: #0a0e11;
+}
+
+.change-form .field-seo_description textarea {
+  min-height: 110px;
+}
+
+.change-form .field-seo_tags input,
+.change-form .field-seo_title input {
+  max-width: 640px;
+}
+
+.change-form .field-cover_image img {
+  border-radius: 10px;
+  border: 1px solid #232d34;
+}
+
+.change-form .submit-row {
+  background: #0f1418;
+  border: 1px solid #232d34;
+  border-radius: 10px;
+  padding: 0.9rem 1rem;
+}
+
+.change-form .submit-row a.deletelink {
+  border-radius: 7px;
+  font-family: "Barlow Condensed", "Segoe UI", system-ui, sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.change-form .submit-row .deletelink-box {
+  float: left;
+}
+
+.change-form .submit-row input[name="_continue"] {
+  background: #1a2228;
+  color: #eef2f4;
+  border-color: #2b363d;
+  box-shadow: none;
+}
+
+.change-form .submit-row input[name="_continue"]:hover {
+  background: #232d34;
+  color: #ffffff;
+}
+
+.change-form .submit-row input[name="_addanother"] {
+  background: #1a2228;
+  color: #eef2f4;
+  border-color: #2b363d;
+  box-shadow: none;
+}
+
+.change-form .submit-row input[name="_addanother"]:hover {
+  background: #232d34;
+  color: #ffffff;
+}
+
+.selector select {
+  min-height: 220px;
+}
+
+.selector-available h2,
+.selector-chosen h2 {
+  background: #141b20;
+}
+
+/* ---------- Misc helpers ---------- */
+.essa-muted {
+  color: #97a4ac;
+  max-width: 640px;
+}
+
+/* Grouped bookings page */
+.essa-service-group {
+  margin: 2rem 0;
+}
+
+.essa-service-group h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.25rem;
+  color: #eef2f4;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.essa-count {
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #ccff4d;
+  border: 1px solid rgba(166, 240, 0, 0.3);
+  background: rgba(166, 240, 0, 0.1);
+  border-radius: 999px;
+  padding: 0.2rem 0.6rem;
+}
+
+.essa-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #0f1418;
+  border: 1px solid #232d34;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.essa-table th,
+.essa-table td {
+  text-align: left;
+  padding: 0.65rem 0.9rem;
+  border-bottom: 1px solid #232d34;
+  font-size: 0.88rem;
+}
+
+.essa-table th {
+  background: #141b20;
+  color: #97a4ac;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.72rem;
+}
+
+.essa-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.essa-table tr:hover td {
+  background: #161e24;
+}
+
+.essa-table code {
+  color: #97a4ac;
+  font-size: 0.78rem;
+}
+
+.essa-status {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 0.15rem 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border: 1px solid #33424a;
+  color: #c9d2d7;
+}
+
+.essa-status-pending {
+  color: #f2c94c;
+  border-color: rgba(242, 201, 76, 0.35);
+  background: rgba(242, 201, 76, 0.1);
+}
+
+.essa-status-confirmed {
+  color: #a6f000;
+  border-color: rgba(166, 240, 0, 0.35);
+  background: rgba(166, 240, 0, 0.1);
+}
+
+.essa-status-cancelled {
+  color: #ff5d55;
+  border-color: rgba(255, 93, 85, 0.35);
+  background: rgba(255, 93, 85, 0.1);
+}
+
+.essa-empty {
+  color: #97a4ac;
+  border: 1px dashed #2b363d;
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+@media (max-width: 767px) {
+  #header {
+    padding: 0.55rem 1rem;
+  }
+
+  #branding {
+    width: 100%;
+  }
+
+  .essa-admin-nav {
+    margin-left: 0;
+    margin-top: 0.5rem;
+  }
+
+  .essa-admin-nav a {
+    padding: 0.3rem 0.7rem;
+    font-size: 0.78rem;
+  }
+}

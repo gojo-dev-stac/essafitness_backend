@@ -1,0 +1,175 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#060809">
+  <title>Set your password | Essa Fitness</title>
+  <link rel="icon" type="image/png" href="{% static 'logo.png' %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'admin_theme/theme.css' %}">
+  <style>
+    body.essa-invite-page {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      background:
+        radial-gradient(circle at 12% -10%, rgba(166, 240, 0, .16) 0%, transparent 40%),
+        radial-gradient(circle at 90% 0%, rgba(185, 195, 202, .09) 0%, transparent 38%),
+        #060809;
+      font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+      color: #eef2f4;
+    }
+    .essa-invite-card {
+      position: relative;
+      width: min(460px, 100% - 2rem);
+      background: linear-gradient(180deg, #151c22, #0f1418);
+      border: 1px solid #232d34;
+      border-radius: 18px;
+      padding: 2.25rem 2rem;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(255, 255, 255, .06);
+    }
+    .essa-invite-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 12%; right: 12%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(166, 240, 0, .8), transparent);
+    }
+    .essa-invite-brand {
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+      margin-bottom: 1.5rem;
+    }
+    .essa-invite-brand img {
+      width: 54px;
+      height: 54px;
+      filter: drop-shadow(0 0 14px rgba(166, 240, 0, .25));
+    }
+    .essa-invite-brand span {
+      font-family: "Barlow Condensed", "Segoe UI", system-ui, sans-serif;
+      font-size: 1.55rem;
+      font-weight: 800;
+      font-style: italic;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, #f4f7f8, #b9c3ca 55%, #7d8a93);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .essa-invite-brand span b {
+      color: #a6f000;
+      -webkit-text-fill-color: #a6f000;
+    }
+    .essa-invite-card h1 {
+      font-family: "Barlow Condensed", "Segoe UI", system-ui, sans-serif;
+      text-transform: uppercase;
+      font-size: 1.9rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+      margin: 0 0 .5rem;
+    }
+    .essa-invite-card .eyebrow {
+      margin: 0 0 .45rem;
+      color: #a6f000;
+      font-family: "Barlow Condensed", "Segoe UI", system-ui, sans-serif;
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+    }
+    .essa-invite-card p {
+      color: #97a4ac;
+      line-height: 1.7;
+      margin: .5rem 0 1.4rem;
+      font-size: .92rem;
+    }
+    .essa-invite-card label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: .4rem;
+      font-size: .85rem;
+      letter-spacing: .02em;
+    }
+    .essa-invite-card input[type="password"],
+    .essa-invite-card input[type="text"] {
+      width: 100%;
+      box-sizing: border-box;
+      background: #0a0e11;
+      border: 1px solid #232d34;
+      border-radius: 8px;
+      padding: .7rem .85rem;
+      color: #eef2f4;
+      font: inherit;
+      margin-bottom: 1rem;
+    }
+    .essa-invite-card input:focus {
+      outline: 2px solid #a6f000;
+      outline-offset: 1px;
+      border-color: #a6f000;
+    }
+    .essa-invite-card button {
+      width: 100%;
+      background: linear-gradient(180deg, #ccff4d 0%, #a6f000 50%, #7ec200 100%);
+      color: #0a0f04;
+      border: 1px solid rgba(204, 255, 77, .5);
+      border-radius: 8px;
+      padding: .8rem;
+      font-family: "Barlow Condensed", "Segoe UI", system-ui, sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4);
+    }
+    .essa-invite-card button:hover {
+      filter: brightness(1.07);
+    }
+    .essa-invite-card .errors {
+      color: #ff5d55;
+      font-size: .85rem;
+      margin-bottom: .75rem;
+    }
+    .essa-invite-card .errors ul {
+      margin: .25rem 0;
+      padding-left: 1.1rem;
+    }
+  </style>
+</head>
+<body class="essa-invite-page">
+  <main class="essa-invite-card">
+    <div class="essa-invite-brand">
+      <img src="{% static 'logo.png' %}" alt="Essa Fitness logo">
+      <span>Essa <b>Fitness</b></span>
+    </div>
+
+    <p class="eyebrow">Writer access</p>
+    <h1>Set your password</h1>
+
+    {% if valid %}
+      <p>Set a password for <strong>{{ invite.email }}</strong>. You will be able to create and edit blog posts after logging in.</p>
+      <form method="post">
+        {% csrf_token %}
+        {% if form.non_field_errors %}<div class="errors">{{ form.non_field_errors }}</div>{% endif %}
+        {% for field in form %}
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% if field.errors %}<div class="errors">{{ field.errors|striptags }}</div>{% endif %}
+        {% endfor %}
+        <button type="submit">Set password</button>
+      </form>
+    {% else %}
+      <p>This invitation link is invalid, expired, or has already been used.</p>
+      <p>Ask an admin to send you a new invitation.</p>
+    {% endif %}
+  </main>
+</body>
+</html>

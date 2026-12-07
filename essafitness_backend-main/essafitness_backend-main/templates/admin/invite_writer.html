@@ -1,0 +1,38 @@
+{% extends "admin/base_site.html" %}
+
+{% block breadcrumbs %}
+  <div class="breadcrumbs">
+    <a href="{% url 'admin:index' %}">Home</a>
+    &rsaquo; <a href="{% url 'admin:accounts_blogwriterinvite_changelist' %}">Blog writer invites</a>
+    &rsaquo; Invite writer
+  </div>
+{% endblock %}
+
+{% block content %}
+  <h1>Invite a blog writer</h1>
+  <p class="essa-muted">
+    The writer receives an email with a one-time link to set a password. Their
+    account is limited to creating and editing blog posts.
+  </p>
+
+  <form method="post" class="essa-form">
+    {% csrf_token %}
+    <fieldset class="module aligned">
+      {% for field in form %}
+        <div class="form-row">
+          {{ field.errors }}
+          <div>
+            <label for="{{ field.id_for_label }}" class="required">{{ field.label }}:</label>
+            {{ field }}
+          </div>
+          {% if field.help_text %}<p class="help">{{ field.help_text }}</p>{% endif %}
+        </div>
+      {% endfor %}
+    </fieldset>
+
+    <div class="submit-row">
+      <input type="submit" value="Send invitation" class="default">
+      <a href="{% url 'admin:accounts_blogwriterinvite_changelist' %}" class="button cancel-link">Cancel</a>
+    </div>
+  </form>
+{% endblock %}

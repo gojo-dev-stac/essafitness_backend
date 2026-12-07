@@ -1,0 +1,30 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}{{ title }} | Essa Fitness Admin{% endblock %}
+
+{% block extrastyle %}
+  {{ block.super }}
+  <link rel="stylesheet" href="{% static 'admin_theme/theme.css' %}">
+{% endblock %}
+
+{% block branding %}
+  <div id="site-name">
+    <a href="{% url 'admin:index' %}" class="essa-brand">
+      <img src="{% static 'logo.png' %}" alt="Essa Fitness logo" class="essa-brand-logo">
+      <span class="essa-brand-text">
+        <span class="essa-brand-name">Essa <b>Fitness</b></span>
+        <span class="essa-brand-tag">Performance &amp; Recovery · Admin</span>
+      </span>
+    </a>
+  </div>
+{% endblock %}
+
+{% block nav-global %}
+  {% if user.is_superuser %}
+    <div class="essa-admin-nav">
+      <a href="{% url 'admin:api_booking_grouped' %}">Bookings by service</a>
+      <a href="{% url 'admin:accounts_blogwriterinvite_invite' %}">Invite blog writer</a>
+    </div>
+  {% endif %}
+{% endblock %}
