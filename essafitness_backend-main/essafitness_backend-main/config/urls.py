@@ -5,9 +5,17 @@ from django.http import FileResponse, JsonResponse
 from django.urls import include, path, re_path
 from django.views.static import serve
 
-urlpatterns = [
+urlpatterns = [path("api/", include("api.urls"))]
+
+# The separately deployed Vercel frontend currently requests API endpoints at
+# the domain root (for example, /services/). Keep those requests working when
+# this deployment has no bundled frontend; Docker deployments with a build
+# continue to serve the SPA routes below.
+if not (settings.FRONTEND_DIST_DIR / "index.html").is_file():
+    urlpatterns.append(path("", include("api.urls")))
+
+urlpatterns += [
     path("admin/", admin.site.urls),
-    path("api/", include("api.urls")),
     path("writers/", include("accounts.urls")),
 ]
 
